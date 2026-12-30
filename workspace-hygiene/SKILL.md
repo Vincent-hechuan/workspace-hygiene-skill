@@ -6,13 +6,27 @@ description: >-
   organizing a workspace, maintaining AGENTS.md / STATUS.md / archive.md,
   enforcing confirm-before-acting and report-before-delete rules, preventing
   context rot across sessions or tools, cleaning up temporary artifacts with a
-  keep/delete review, or routing between a master hub and sub-projects. Do not
-  use for OS-level disk space analysis or pure git conflict resolution.
+  keep/delete review, or routing between a master hub and sub-projects. Trigger
+  directly on short natural commands such as "收个尾", "做个收尾", "整理下这个目录",
+  "初始化工作区", "建个总控", "搭个总控仪表盘", "tidy workspace", or "closeout".
+  Do not use for OS-level disk space analysis or pure git conflict resolution.
 ---
 
 # Workspace Hygiene（工作区治理与文件洁癖规范）
 
 本技能将「文档为唯一真源（SSOT）」「动手前先对齐」「删改前必报账」「阶段结束必清理」沉淀为可跨会话、跨工具稳定执行的标准工作流，防止项目工作区随时间腐烂、上下文在对话间断层或 Agent 自动执行时误删既有资产。
+
+---
+
+## 快捷口令路由（用户说一句话即可自动触发完整流程）
+
+当用户发出以下简短口令（或同义口语）时，**直接映射并执行对应全套流程**，无需用户补充长段指令：
+
+| 用户口令（含同义口语） | 自动执行的完整流程 |
+| :--- | :--- |
+| **「整理下这个目录」** / 「初始化工作区」 / 「理一下文件」 | 扫描当前目录现行文件（跳过 `Temp/` 与只读归档）→ 读取 [`references/templates.md`](./references/templates.md) 设计 `AGENTS.md` + `STATUS.md` 骨架与文件归拢建议 → 先向用户汇报方案并一次问清疑问，获确认后再动文件 |
+| **「收个尾」** / 「做个收尾」 / 「收尾清理」 | 汇总本轮实质进展并更新 `STATUS.md`（超长时提示轮转旧日志到 `archive.md`；若影响多项目总控则同步刷新根 `STATUS.md`）→ 自动输出本次新增过程文件的「建议删除 / 建议保留」双栏复盘表，待用户确认后再执行删除 |
+| **「建个总控」** / 「搭个总控仪表盘」 / 「建总控」 | 扫描下级各子目录现行核心文档 → 读取 [`references/templates.md`](./references/templates.md) 总控模板，草拟根目录 `AGENTS.md` 与全局仪表盘 `STATUS.md`（含唯一 P0 主线、一句话状态表与目录索引）→ 汇报确认后再落盘 |
 
 ---
 
